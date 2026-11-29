@@ -16,6 +16,8 @@ allow vendor_init minidump_data_file:file create_file_perms;
 allow vendor_init miev_dev:chr_file getattr;
 allow vendor_init migt_dev:chr_file getattr;
 
+# Offline charging poweroffmode flag written on boot, charger, and shutdown.
+allow vendor_init sysfs_batteryinfo:file w_file_perms;
 # The resize helper runs in the dedicated zram_resize domain (see
 # zram_resize.te / init.zram_resize.rc); vendor_init itself needs no
 # additional permissions here.
