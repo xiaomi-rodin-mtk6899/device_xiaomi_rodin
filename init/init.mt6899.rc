@@ -68,8 +68,7 @@ on late-init
 # mount different fs start
 
 on charger
-    exec /system/bin/e2fsck -f -p /dev/block/by-name/cache
-    mount ext4 /dev/block/by-name/cache /cache rw wait
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 1
     chmod 0660 /dev/spm
     chown system system /dev/spm
     start spm_script
@@ -80,6 +79,9 @@ on charger
     chown system system /mnt/vendor/nvcfg
     chmod 0771 /mnt/vendor/nvcfg
     restorecon_recursive /mnt/vendor/nvcfg
+    chown system system /mnt/vendor/nvcfg/fg
+    chown system system /mnt/vendor/nvcfg/fg/old_fg_data
+    chown system system /mnt/vendor/nvcfg/fg/car_tune_value
     write /sys/devices/platform/battery_meter/FG_daemon_log_level 7
     write /sys/bus/platform/devices/battery/FG_daemon_log_level 7
     # Permissions for System Server and daemons.
@@ -101,15 +103,19 @@ on charger
     start fuelgauged
     start fuelgauged_nvram
 
+    chown system system /sys/class/mi_display/disp-DSI-0/backlight
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/backlight
     chown system system /sys/class/leds/lcd-backlight/brightness
     chown system system /sys/class/leds/red/brightness
     chown system system /sys/class/leds/green/brightness
 
     start vendor.light-default
-    start vendor.health-default
 
     # Stop bootprof
     write /proc/bootprof "0"
+
+on shutdown
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 1
 
 on early-fs
     write /proc/bootprof "INIT:early-fs"
@@ -976,6 +982,7 @@ on early-boot
 
 on boot
     write /proc/bootprof "INIT:boot"
+    write /sys/class/power_supply/battery/charger_partition_poweroffmode 2
 
     write /proc/sys/vm/dirty_writeback_centisecs 300
     chmod 0660 /sys/power/autosleep
