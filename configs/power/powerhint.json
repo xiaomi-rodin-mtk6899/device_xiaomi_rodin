@@ -586,13 +586,13 @@
       "PowerHint": "INTERACTION",
       "Node": "CPUSuperClusterMinFreq",
       "Duration": 0,
-      "Value": "900000"
+      "Value": "1200000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUUltraClusterMinFreq",
       "Duration": 0,
-      "Value": "1000000"
+      "Value": "1400000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -617,6 +617,12 @@
       "Node": "UclampTALatency",
       "Duration": 0,
       "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUBlockBoost",
+      "Duration": 0,
+      "Value": "101"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
