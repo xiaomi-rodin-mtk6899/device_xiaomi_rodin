@@ -9,3 +9,20 @@ service mi_thermald /system/vendor/bin/mi_thermald
     class main
     user root
     group system
+
+# 90W fast charge.
+#
+# mi_thermald keeps rewriting battery/charge_control_limit (12) and
+# battery/constant_charge_current every ~2s, which caps the charger at
+# ~10-20W on custom ROMs. While vendor.sys.fast_charge_active=1 we stop it,
+# clear the limit and raise the charge-current request. The kernel
+# (XMCHG_PDM / JEITA / step charge) and MediaTek thermal_core keep their own
+# protections. XiaomiParts is responsible for clearing the property again on
+# unplug or when the battery gets too warm.
+on property:vendor.sys.fast_charge_active=1
+    stop mi_thermald
+    write /sys/class/power_supply/battery/charge_control_limit 0
+    write /sys/class/power_supply/battery/constant_charge_current 15600000
+
+on property:vendor.sys.fast_charge_active=0
+    start mi_thermald

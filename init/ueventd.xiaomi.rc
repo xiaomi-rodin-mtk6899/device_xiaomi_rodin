@@ -1,6 +1,8 @@
 # Charger
 /sys/class/power_supply/battery input_suspend 0660 system system
 /sys/class/power_supply/battery smart_chg     0660 system system
+/sys/class/power_supply/battery charge_control_limit    0664 system system
+/sys/class/power_supply/battery constant_charge_current 0664 system system
 
 # mi display feature
 subsystem mi_display
