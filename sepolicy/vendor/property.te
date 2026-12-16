@@ -6,6 +6,9 @@ vendor_public_prop(vendor_batteryantiaging_prop)
 # DisplayFeature
 vendor_internal_prop(vendor_displayfeature_prop)
 
+# Fast charge toggle (XiaomiParts -> init)
+vendor_public_prop(vendor_fast_charge_prop)
+
 # Fingerprint
 vendor_public_prop(vendor_fingerprint_prop)
 

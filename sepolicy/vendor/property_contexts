@@ -89,6 +89,9 @@ ro.vendor.audio.us.proximity    u:object_r:vendor_us_proximity_prop:s0 exact boo
 # Thermal
 vendor.sys.thermal.    u:object_r:vendor_thermal_prop:s0
 
+# Fast charge toggle (XiaomiParts -> init)
+vendor.sys.fast_charge_active    u:object_r:vendor_fast_charge_prop:s0 exact bool
+
 # Touchfeature
 persist.vendor.hostprocess.              u:object_r:vendor_touch_hostprocess_prop:s0
 persist.vendor.touchfeature.             u:object_r:vendor_touchfeature_prop:s0
