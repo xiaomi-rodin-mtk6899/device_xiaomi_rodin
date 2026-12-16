@@ -15,6 +15,7 @@ import android.os.UserHandle
 import android.util.Log
 import android.view.Display
 import android.view.Display.HdrCapabilities
+import com.xiaomi.settings.battery.FastChargeService
 import com.xiaomi.settings.display.ColorService
 import com.xiaomi.settings.thermal.ThermalUtils
 import com.xiaomi.settings.touchsampling.TouchSamplingService
@@ -48,6 +49,14 @@ class BootCompletedReceiver : BroadcastReceiver() {
                 UserHandle.CURRENT,
             )
         }.onFailure { e -> Log.e(TAG, "Failed to start ColorService", e) }
+
+        // 90W fast-charge supervisor (pauses mi_thermald while charging, 43 °C cutoff)
+        runCatching {
+            context.startServiceAsUser(
+                Intent(context, FastChargeService::class.java),
+                UserHandle.CURRENT,
+            )
+        }.onFailure { e -> Log.e(TAG, "Failed to start FastChargeService", e) }
 
         // Touch boost / high touch sampling rate
         runCatching {
