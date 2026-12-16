@@ -34,10 +34,10 @@ object FastChargeUtils {
     const val DEFAULT_ENABLED = false
 
     /** Battery temperature (tenths of °C) at which fast charge is switched off. */
-    const val CUTOFF_TENTHS_C = 430
+    const val CUTOFF_TENTHS_C = 450
 
     /** Fast charge may resume once the battery cools down to this (tenths of °C). */
-    const val RESUME_TENTHS_C = 400
+    const val RESUME_TENTHS_C = 420
 
     fun isEnabled(context: Context): Boolean =
         PreferenceManager.getDefaultSharedPreferences(context)

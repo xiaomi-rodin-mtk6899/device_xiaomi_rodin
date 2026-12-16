@@ -8,7 +8,7 @@
  * The tile flips the same "enabled" preference as the switch on the Battery
  * status screen. Enabled does not mean always on: FastChargeService only
  * lets the mode run while a charger is connected and the battery is below
- * 43 °C, so the subtitle tells those states apart:
+ * 45 °C, so the subtitle tells those states apart:
  *   Active   — mi_thermald is paused and the mode is running
  *   Standby  — enabled, waiting for a charger / for the battery to cool down
  *   Off      — disabled

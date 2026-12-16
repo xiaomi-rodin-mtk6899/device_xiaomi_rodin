@@ -59,7 +59,7 @@
     <string name="battery_plug_dock">Dock</string>
     <string name="battery_plug_none">Battery</string>
     <string name="fast_charge_title">90W fast charge</string>
-    <string name="fast_charge_summary">Pauses Xiaomi\u2019s charge throttling while the charger is connected. Switches itself off at 43.0 \u00b0C or when unplugged.</string>
+    <string name="fast_charge_summary">Pauses Xiaomi\u2019s charge throttling while the charger is connected. Switches itself off at 45.0 \u00b0C or when unplugged.</string>
     <string name="fast_charge_active">Active \u2014 charge throttling is paused</string>
     <string name="fast_charge_warning">The phone will run warmer while charging. Kernel, JEITA and SoC thermal protections stay on.</string>
     <string name="fast_charge_tile_label">Fast charge</string>

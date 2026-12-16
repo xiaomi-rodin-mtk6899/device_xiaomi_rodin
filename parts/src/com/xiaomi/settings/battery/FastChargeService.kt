@@ -10,7 +10,7 @@
  * mi_thermald and lifts the charge limit). It clears the property again when:
  *   • the cable is removed,
  *   • the user turns the feature off, or
- *   • the battery reaches CUTOFF_TENTHS_C (43.0 °C).
+ *   • the battery reaches CUTOFF_TENTHS_C (45.0 °C).
  * After a temperature cutoff it stays off until the battery is back at or
  * below RESUME_TENTHS_C so mi_thermald is not started and stopped repeatedly.
  *
