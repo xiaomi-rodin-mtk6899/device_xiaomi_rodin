@@ -195,6 +195,15 @@ fun BatteryStatusScreen(onBack: () -> Unit) {
                 )
             }
 
+            item(key = "fast-charge") {
+                FastChargeCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = PageGutter)
+                        .padding(bottom = 8.dp),
+                )
+            }
+
             item(key = "battery-label") { SectionHeader(stringResource(R.string.battery_live_section)) }
             item(key = "battery-grid-1") {
                 Row(
